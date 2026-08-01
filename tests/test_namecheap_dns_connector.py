@@ -30,7 +30,8 @@ ROUTE_BACKUP = "dns://host/records/command/backup"
 ROUTE_APPLY = "dns://host/records/command/apply"
 ROUTE_CURRENT = "dns://host/records/query/current"
 ROUTE_EXPECTED = "dns://host/records/query/expected"
-ALL_ROUTES = {ROUTE_PLAN, ROUTE_BACKUP, ROUTE_APPLY, ROUTE_CURRENT, ROUTE_EXPECTED}
+ROUTE_DOCTOR = "dns://host/doctor/query/report"
+ALL_ROUTES = {ROUTE_PLAN, ROUTE_BACKUP, ROUTE_APPLY, ROUTE_CURRENT, ROUTE_EXPECTED, ROUTE_DOCTOR}
 
 CURRENT = [{"Name": "@", "Type": "A", "Address": "203.0.113.10", "TTL": 1800}]
 DESIRED = [{"Name": "@", "Type": "A", "Address": "203.0.113.11", "TTL": 1800}]

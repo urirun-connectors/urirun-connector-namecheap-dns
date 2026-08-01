@@ -37,6 +37,7 @@
     }
   ],
   "routes": [
+    "dns://host/doctor/query/report",
     "dns://host/records/command/apply",
     "dns://host/records/command/backup",
     "dns://host/records/command/plan",

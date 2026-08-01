@@ -4,19 +4,42 @@
       "version": "v1",
       "effect": "query",
       "reversible": false,
-      "inp": { "domain": "?str", "current_records": "?str", "mock_records": "?str", "profile": "?str" },
-      "out": {
-        "connector": "const:namecheap-dns", "type": "const:namecheap-dns",
-        "action": "const:current", "domain": "str", "records": "list"
+      "inp": {
+        "domain": "?str",
+        "current_records": "?str",
+        "mock_records": "?str",
+        "profile": "?str"
       },
-      "errors": ["unauthenticated", "degraded-backend"],
+      "out": {
+        "connector": "const:namecheap-dns",
+        "type": "const:namecheap-dns",
+        "action": "const:current",
+        "domain": "str",
+        "records": "list"
+      },
+      "errors": [
+        "unauthenticated",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "domain": "example.com", "mock_records": "A:@:1.2.3.4" },
+          "payload": {
+            "domain": "example.com",
+            "mock_records": "A:@:1.2.3.4"
+          },
           "result": {
-            "ok": true, "connector": "namecheap-dns", "type": "namecheap-dns",
-            "action": "current", "domain": "example.com",
-            "records": [{ "Type": "A", "Name": "@", "Address": "1.2.3.4" }]
+            "ok": true,
+            "connector": "namecheap-dns",
+            "type": "namecheap-dns",
+            "action": "current",
+            "domain": "example.com",
+            "records": [
+              {
+                "Type": "A",
+                "Name": "@",
+                "Address": "1.2.3.4"
+              }
+            ]
           }
         }
       ]
@@ -25,18 +48,33 @@
       "version": "v1",
       "effect": "query",
       "reversible": false,
-      "inp": { "expected_records": "?str", "expected_a": "?str", "expected_aaaa": "?str" },
+      "inp": {
+        "expected_records": "?str",
+        "expected_a": "?str",
+        "expected_aaaa": "?str"
+      },
       "out": {
-        "connector": "const:namecheap-dns", "type": "const:namecheap-dns",
-        "action": "const:expected", "expectedRecords": "obj"
+        "connector": "const:namecheap-dns",
+        "type": "const:namecheap-dns",
+        "action": "const:expected",
+        "expectedRecords": "obj"
       },
       "errors": [],
       "examples": [
         {
-          "payload": { "expected_a": "1.2.3.4" },
+          "payload": {
+            "expected_a": "1.2.3.4"
+          },
           "result": {
-            "ok": true, "connector": "namecheap-dns", "type": "namecheap-dns",
-            "action": "expected", "expectedRecords": { "A": ["1.2.3.4"] }
+            "ok": true,
+            "connector": "namecheap-dns",
+            "type": "namecheap-dns",
+            "action": "expected",
+            "expectedRecords": {
+              "A": [
+                "1.2.3.4"
+              ]
+            }
           }
         }
       ]
@@ -46,24 +84,53 @@
       "effect": "command",
       "reversible": false,
       "inp": {
-        "domain": "?str", "current_records": "?str", "desired_records": "?str",
-        "ensure_records": "?str", "remove_records": "?str", "mock_records": "?str", "profile": "?str"
+        "domain": "?str",
+        "current_records": "?str",
+        "desired_records": "?str",
+        "ensure_records": "?str",
+        "remove_records": "?str",
+        "mock_records": "?str",
+        "profile": "?str"
       },
       "out": {
-        "connector": "const:namecheap-dns", "type": "const:namecheap-dns",
-        "action": "const:plan", "domain": "str", "currentRecords": "list",
-        "desiredRecords": "list", "diff": "obj",
-        "requiresBackup": "const:true", "requiresConfirm": "const:true", "destructive": "bool"
+        "connector": "const:namecheap-dns",
+        "type": "const:namecheap-dns",
+        "action": "const:plan",
+        "domain": "str",
+        "currentRecords": "list",
+        "desiredRecords": "list",
+        "diff": "obj",
+        "requiresBackup": "const:true",
+        "requiresConfirm": "const:true",
+        "destructive": "bool"
       },
-      "errors": ["unauthenticated", "degraded-backend"],
+      "errors": [
+        "unauthenticated",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "domain": "example.com", "expected_a": "1.2.3.4", "mock_records": "A:@:1.2.3.4" },
+          "payload": {
+            "domain": "example.com",
+            "expected_a": "1.2.3.4",
+            "mock_records": "A:@:1.2.3.4"
+          },
           "result": {
-            "ok": true, "connector": "namecheap-dns", "type": "namecheap-dns",
-            "action": "plan", "domain": "example.com", "currentRecords": [], "desiredRecords": [],
-            "diff": { "changed": false, "added": [], "removed": [] },
-            "requiresBackup": true, "requiresConfirm": true, "destructive": false
+            "ok": true,
+            "connector": "namecheap-dns",
+            "type": "namecheap-dns",
+            "action": "plan",
+            "domain": "example.com",
+            "currentRecords": [],
+            "desiredRecords": [],
+            "diff": {
+              "changed": false,
+              "added": [],
+              "removed": []
+            },
+            "requiresBackup": true,
+            "requiresConfirm": true,
+            "destructive": false
           }
         }
       ]
@@ -72,19 +139,39 @@
       "version": "v1",
       "effect": "command",
       "reversible": false,
-      "inp": { "domain": "?str", "current_records": "?str", "mock_records": "?str", "backup_dir": "?str", "profile": "?str" },
-      "out": {
-        "connector": "const:namecheap-dns", "type": "const:namecheap-dns",
-        "action": "const:backup", "domain": "str", "backup": "obj"
+      "inp": {
+        "domain": "?str",
+        "current_records": "?str",
+        "mock_records": "?str",
+        "backup_dir": "?str",
+        "profile": "?str"
       },
-      "errors": ["unauthenticated", "degraded-backend"],
+      "out": {
+        "connector": "const:namecheap-dns",
+        "type": "const:namecheap-dns",
+        "action": "const:backup",
+        "domain": "str",
+        "backup": "obj"
+      },
+      "errors": [
+        "unauthenticated",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "domain": "example.com", "mock_records": "A:@:1.2.3.4" },
+          "payload": {
+            "domain": "example.com",
+            "mock_records": "A:@:1.2.3.4"
+          },
           "result": {
-            "ok": true, "connector": "namecheap-dns", "type": "namecheap-dns",
-            "action": "backup", "domain": "example.com",
-            "backup": { "uri": "artifact://namecheap-dns/example.com/backup.json" }
+            "ok": true,
+            "connector": "namecheap-dns",
+            "type": "namecheap-dns",
+            "action": "backup",
+            "domain": "example.com",
+            "backup": {
+              "uri": "artifact://namecheap-dns/example.com/backup.json"
+            }
           }
         }
       ]
@@ -95,24 +182,73 @@
       "reversible": true,
       "inverseRoute": "records/command/apply",
       "inp": {
-        "domain": "?str", "current_records": "?str", "desired_records": "?str", "plan": "?str",
-        "backup_uri": "?str", "confirm": "?bool", "mock_apply": "?bool",
-        "allow_current_drift": "?bool", "profile": "?str"
+        "domain": "?str",
+        "current_records": "?str",
+        "desired_records": "?str",
+        "plan": "?str",
+        "backup_uri": "?str",
+        "confirm": "?bool",
+        "mock_apply": "?bool",
+        "allow_current_drift": "?bool",
+        "profile": "?str"
       },
       "out": {
-        "connector": "const:namecheap-dns", "type": "const:namecheap-dns",
-        "action": "const:apply", "domain": "str", "applied": "bool",
-        "mock": "?bool", "method": "?str", "response": "?obj",
-        "desiredRecords": "?list", "currentRecords": "?list"
+        "connector": "const:namecheap-dns",
+        "type": "const:namecheap-dns",
+        "action": "const:apply",
+        "domain": "str",
+        "applied": "bool",
+        "mock": "?bool",
+        "method": "?str",
+        "response": "?obj",
+        "desiredRecords": "?list",
+        "currentRecords": "?list"
       },
-      "errors": ["precondition-unmet", "unauthenticated", "degraded-backend"],
+      "errors": [
+        "precondition-unmet",
+        "unauthenticated",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "domain": "example.com", "backup_uri": "artifact://b", "mock_apply": true },
+          "payload": {
+            "domain": "example.com",
+            "backup_uri": "artifact://b",
+            "mock_apply": true
+          },
           "result": {
-            "ok": true, "connector": "namecheap-dns", "type": "namecheap-dns",
-            "action": "apply", "domain": "example.com", "applied": false, "mock": true,
-            "desiredRecords": [], "currentRecords": []
+            "ok": true,
+            "connector": "namecheap-dns",
+            "type": "namecheap-dns",
+            "action": "apply",
+            "domain": "example.com",
+            "applied": false,
+            "mock": true,
+            "desiredRecords": [],
+            "currentRecords": []
+          }
+        }
+      ]
+    },
+    "doctor/query/report": {
+      "version": "v1",
+      "effect": "query",
+      "reversible": false,
+      "inp": {},
+      "out": {
+        "connector": "str",
+        "version": "str",
+        "status": "str"
+      },
+      "errors": [],
+      "examples": [
+        {
+          "payload": {},
+          "result": {
+            "ok": true,
+            "connector": "namecheap-dns",
+            "version": "0.1.0",
+            "status": "ready"
           }
         }
       ]
