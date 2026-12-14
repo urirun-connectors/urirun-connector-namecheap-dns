@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "sha256:effbc7f108f8b73840c63b75515f58de6cca6900cdd86b8e01e9f93f9e08f3f6",
+  "entryCount": 6,
+  "extraArtifacts": [
+    {
+      "artifactSha256": "sha256:0fc61d3263a3e86ad8ab2d225cba55a52b5484caa7fcba8788d2e99e6b87afb1",
+      "format": "toon@1",
+      "path": "urirun_connector_namecheap_dns/generated/namecheap-dns-routes.toon"
+    }
+  ],
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "NAMECHEAP_DNS_ROUTES_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:38741f86ff5f178f6396d09a4cd3a29bd2d1d2b1badde06f25ff1f10adcadab7",
+  "source": "urirun_connector_namecheap_dns/connector.registry.policy",
+  "specSha256": "sha256:531291917e869c0c9254969fae0374ee98fc29bba4fc85de81d5d32a0d417578",
+  "target": "urirun_connector_namecheap_dns/generated/namecheap-dns-routes.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.registry/connectors/v1"
+}

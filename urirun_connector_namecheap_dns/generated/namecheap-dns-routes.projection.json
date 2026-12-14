@@ -1,0 +1,86 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:968dd18328b28a2824521d411c6960d3cac326a15195ee72682212b71ccfe229",
+      "effects": [
+        "read"
+      ],
+      "id": "dns://host/doctor/query/report",
+      "scheme": "dns",
+      "source_id": "NAMECHEAP_DNS_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_namecheap_dns/connector.manifest.json",
+      "uri": "dns://host/doctor/query/report"
+    },
+    {
+      "content_sha256": "sha256:968dd18328b28a2824521d411c6960d3cac326a15195ee72682212b71ccfe229",
+      "effects": [
+        "write"
+      ],
+      "id": "dns://host/records/command/apply",
+      "scheme": "dns",
+      "source_id": "NAMECHEAP_DNS_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_namecheap_dns/connector.manifest.json",
+      "uri": "dns://host/records/command/apply"
+    },
+    {
+      "content_sha256": "sha256:968dd18328b28a2824521d411c6960d3cac326a15195ee72682212b71ccfe229",
+      "effects": [
+        "write"
+      ],
+      "id": "dns://host/records/command/backup",
+      "scheme": "dns",
+      "source_id": "NAMECHEAP_DNS_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_namecheap_dns/connector.manifest.json",
+      "uri": "dns://host/records/command/backup"
+    },
+    {
+      "content_sha256": "sha256:968dd18328b28a2824521d411c6960d3cac326a15195ee72682212b71ccfe229",
+      "effects": [
+        "write"
+      ],
+      "id": "dns://host/records/command/plan",
+      "scheme": "dns",
+      "source_id": "NAMECHEAP_DNS_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_namecheap_dns/connector.manifest.json",
+      "uri": "dns://host/records/command/plan"
+    },
+    {
+      "content_sha256": "sha256:968dd18328b28a2824521d411c6960d3cac326a15195ee72682212b71ccfe229",
+      "effects": [
+        "read"
+      ],
+      "id": "dns://host/records/query/current",
+      "scheme": "dns",
+      "source_id": "NAMECHEAP_DNS_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_namecheap_dns/connector.manifest.json",
+      "uri": "dns://host/records/query/current"
+    },
+    {
+      "content_sha256": "sha256:968dd18328b28a2824521d411c6960d3cac326a15195ee72682212b71ccfe229",
+      "effects": [
+        "read"
+      ],
+      "id": "dns://host/records/query/expected",
+      "scheme": "dns",
+      "source_id": "NAMECHEAP_DNS_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_namecheap_dns/connector.manifest.json",
+      "uri": "dns://host/records/query/expected"
+    }
+  ],
+  "entry_count": 6,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "NAMECHEAP_DNS_ROUTES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "urirun_connector_namecheap_dns/connector.registry.policy",
+  "spec_sha256": "sha256:531291917e869c0c9254969fae0374ee98fc29bba4fc85de81d5d32a0d417578",
+  "target_schema": "wellmanifest.registry/connectors/v1",
+  "ttl": null
+}
