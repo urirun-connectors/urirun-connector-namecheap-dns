@@ -1,0 +1,8 @@
+# wellmanifest.registry/toon@1 projection=NAMECHEAP_DNS_ROUTES_V1 schema=wellmanifest.registry/connectors/v1
+entries[6]{id,uri,source_kind,effects}:
+  dns://host/doctor/query/report,dns://host/doctor/query/report,connector,read
+  dns://host/records/command/apply,dns://host/records/command/apply,connector,write
+  dns://host/records/command/backup,dns://host/records/command/backup,connector,write
+  dns://host/records/command/plan,dns://host/records/command/plan,connector,write
+  dns://host/records/query/current,dns://host/records/query/current,connector,read
+  dns://host/records/query/expected,dns://host/records/query/expected,connector,read
